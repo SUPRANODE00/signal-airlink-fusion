@@ -1,1 +1,230 @@
-{"compartments":{"DEVICE_REGISTRY":{"manufacturers":[{"advertisements":28,"devices":23,"id":"0x0211","name":"Telink Semiconductor"},{"advertisements":56,"devices":13,"id":"0x004C","name":"Apple"},{"advertisements":9,"devices":3,"id":"0x0075","name":"Samsung"},{"advertisements":4,"devices":2,"id":"0x0909","name":"70mai"},{"advertisements":2,"devices":1,"id":"0x6B53","name":"Unknown"}],"note":"Raw MAC addresses are never published; SHA-256 hash prefixes only. Advertisement names are labels, not identity.","service_uuids":["0000feaf-0000-1000-8000-00805f9b34fb"],"strongest_hashed":[{"best_rssi_dbm":-47,"hash":"5357a2574d9b3f1e","manufacturer":"Unknown 0x6B53","name":null,"state":"OBSERVED"},{"best_rssi_dbm":-76,"hash":"62653461b9bf8209","manufacturer":"Telink","name":"GuangJi2017","state":"OBSERVED"},{"best_rssi_dbm":-78,"hash":"a8cef8085c3bbd52","manufacturer":"Telink","name":"GuangJi2017","state":"OBSERVED"},{"best_rssi_dbm":-79,"hash":"dc2bc389de2ea3f2","manufacturer":"Telink","name":"GuangJi2017","state":"OBSERVED"},{"best_rssi_dbm":-84,"hash":"ed366e7b98fca8e2","manufacturer":"Apple","name":null,"state":"OBSERVED"}]},"EVIDENCE_VAULT":{"originals":"held by Erik, not published in this repository","verification":"SIMULATED vs OBSERVED vs VERIFIED vs UNKNOWN preserved per record"},"NODE_MATRIX":{"camera":{"far":300,"fov":62,"near":0.1},"cubicle":{"core_height":3.2,"core_y":3.6,"depth":6,"height":4.2,"width":6},"engine":"THREE.js 0.128.0 WebGLRenderer","nodes":[{"designation":"ALPHA // SENSORY","id":"NODE-01","state":"SIMULATED","x":-12,"z":-12},{"designation":"BETA // MOTOR","id":"NODE-02","state":"SIMULATED","x":14,"z":-10},{"designation":"GAMMA // MEMORY","id":"NODE-03","state":"SIMULATED","x":-14,"z":12},{"designation":"DELTA // SPATIAL","id":"NODE-04","state":"SIMULATED","x":12,"z":14}]},"ORIGIN":{"project_id":"D3M13N-CAPSULECRAFT-CUBICLE-MATRIX","provenance":"Cubicle Matrix HD.html + ble-sniff scan report supplied by Erik","scan_id":"mxr9plwy-gs2jdn","scan_timestamp":"2026-12-17T01:58:44","simulation_id":"CUBICLE-MATRIX-HD"},"TELEMETRY":{"database":{"ble_telemetry_log_rows":76,"rows":154,"state":"VERIFIED","tables":49,"trigger_audit_rows":1,"zenith_telemetry_rows":6},"observed_ble":{"advertisements":100,"devices":43,"state":"OBSERVED","strongest_rssi_dbm":-47},"simulated":{"mode":2,"packets":14,"particles":360,"pitch":0.35,"pulse":0,"state":"SIMULATED","sync_initial":78.4,"sync_max":100,"yaw":0}}},"external_actions_enabled":false,"owner":"Erik Ivan Rivera, DBA D3M13N CAPSULECRAFT","registry":"CAPSULECRAFT_NODE_REGISTRY","registry_agent":"REG-AGENT-01","states":["SIMULATED","OBSERVED","VERIFIED","UNKNOWN"],"triggers":{"airlink_tables_seeded":{"enabled":true,"evidence":"airlink_daemons 4, airlink_nodes 5, airlink_identifiers 13, airlink_endpoints 8","state":"VERIFIED"},"ble_scan_observed":{"enabled":true,"evidence":"scan session 2026-12-17 01:58:44, 43 devices, 100 advertisements","state":"OBSERVED"},"cubicle_matrix_simulated":{"enabled":true,"evidence":"Cubicle Matrix HD Three.js 0.128.0 simulation telemetry","state":"SIMULATED"},"database_schema_present":{"enabled":true,"evidence":"phpMyAdmin listing supplied by Erik 2026-12-17: 49 tables, 154 rows","state":"VERIFIED"},"device_identity_verified":{"enabled":false,"evidence":"BLE advertisement labels do not establish ownership or purpose","state":"UNKNOWN"},"external_actions_enabled":{"enabled":false,"evidence":"held false by design: no RF/OTA, no calls, consent gates stay","state":"VERIFIED"},"left_shoulder_loop":{"enabled":true,"evidence":"in-tab loop-automated map-router, STOP revokes","state":"SIMULATED"},"oss_essentials":{"enabled":true,"evidence":"AIRLINK v2.9.0 oss/ essentials + fusion console","state":"SIMULATED"},"rf_emission":{"enabled":false,"evidence":"model inputs only, nothing transmitted","state":"VERIFIED"}},"version":"1.0.0"}
+{
+ "compartments": {
+  "DEVICE_REGISTRY": {
+   "manufacturers": [
+    {
+     "advertisements": 28,
+     "devices": 23,
+     "id": "0x0211",
+     "name": "Telink Semiconductor"
+    },
+    {
+     "advertisements": 56,
+     "devices": 13,
+     "id": "0x004C",
+     "name": "Apple"
+    },
+    {
+     "advertisements": 9,
+     "devices": 3,
+     "id": "0x0075",
+     "name": "Samsung"
+    },
+    {
+     "advertisements": 4,
+     "devices": 2,
+     "id": "0x0909",
+     "name": "70mai"
+    },
+    {
+     "advertisements": 2,
+     "devices": 1,
+     "id": "0x6B53",
+     "name": "Unknown"
+    }
+   ],
+   "note": "Raw MAC addresses are never published; SHA-256 hash prefixes only. Advertisement names are labels, not identity.",
+   "service_uuids": [
+    "0000feaf-0000-1000-8000-00805f9b34fb"
+   ],
+   "strongest_hashed": [
+    {
+     "best_rssi_dbm": -47,
+     "hash": "5357a2574d9b3f1e",
+     "manufacturer": "Unknown 0x6B53",
+     "name": null,
+     "state": "OBSERVED"
+    },
+    {
+     "best_rssi_dbm": -76,
+     "hash": "62653461b9bf8209",
+     "manufacturer": "Telink",
+     "name": "GuangJi2017",
+     "state": "OBSERVED"
+    },
+    {
+     "best_rssi_dbm": -78,
+     "hash": "a8cef8085c3bbd52",
+     "manufacturer": "Telink",
+     "name": "GuangJi2017",
+     "state": "OBSERVED"
+    },
+    {
+     "best_rssi_dbm": -79,
+     "hash": "dc2bc389de2ea3f2",
+     "manufacturer": "Telink",
+     "name": "GuangJi2017",
+     "state": "OBSERVED"
+    },
+    {
+     "best_rssi_dbm": -84,
+     "hash": "ed366e7b98fca8e2",
+     "manufacturer": "Apple",
+     "name": null,
+     "state": "OBSERVED"
+    }
+   ]
+  },
+  "EVIDENCE_VAULT": {
+   "originals": "held by Erik, not published in this repository",
+   "verification": "SIMULATED vs OBSERVED vs VERIFIED vs UNKNOWN preserved per record"
+  },
+  "NODE_MATRIX": {
+   "camera": {
+    "far": 300,
+    "fov": 62,
+    "near": 0.1
+   },
+   "cubicle": {
+    "core_height": 3.2,
+    "core_y": 3.6,
+    "depth": 6,
+    "height": 4.2,
+    "width": 6
+   },
+   "engine": "THREE.js 0.128.0 WebGLRenderer",
+   "nodes": [
+    {
+     "designation": "ALPHA // SENSORY",
+     "id": "NODE-01",
+     "state": "SIMULATED",
+     "x": -12,
+     "z": -12
+    },
+    {
+     "designation": "BETA // MOTOR",
+     "id": "NODE-02",
+     "state": "SIMULATED",
+     "x": 14,
+     "z": -10
+    },
+    {
+     "designation": "GAMMA // MEMORY",
+     "id": "NODE-03",
+     "state": "SIMULATED",
+     "x": -14,
+     "z": 12
+    },
+    {
+     "designation": "DELTA // SPATIAL",
+     "id": "NODE-04",
+     "state": "SIMULATED",
+     "x": 12,
+     "z": 14
+    }
+   ]
+  },
+  "ORIGIN": {
+   "project_id": "D3M13N-CAPSULECRAFT-CUBICLE-MATRIX",
+   "provenance": "Cubicle Matrix HD.html + ble-sniff scan report supplied by Erik",
+   "scan_id": "mxr9plwy-gs2jdn",
+   "scan_timestamp": "2026-12-17T01:58:44",
+   "simulation_id": "CUBICLE-MATRIX-HD"
+  },
+  "TELEMETRY": {
+   "database": {
+    "ble_telemetry_log_rows": 76,
+    "rows": 154,
+    "state": "VERIFIED",
+    "tables": 49,
+    "trigger_audit_rows": 1,
+    "zenith_telemetry_rows": 6
+   },
+   "observed_ble": {
+    "advertisements": 100,
+    "devices": 43,
+    "state": "OBSERVED",
+    "strongest_rssi_dbm": -47
+   },
+   "simulated": {
+    "mode": 2,
+    "packets": 14,
+    "particles": 360,
+    "pitch": 0.35,
+    "pulse": 0,
+    "state": "SIMULATED",
+    "sync_initial": 78.4,
+    "sync_max": 100,
+    "yaw": 0
+   }
+  }
+ },
+ "external_actions_enabled": false,
+ "owner": "Erik Ivan Rivera, DBA D3M13N CAPSULECRAFT",
+ "registry": "CAPSULECRAFT_NODE_REGISTRY",
+ "registry_agent": "REG-AGENT-01",
+ "states": [
+  "SIMULATED",
+  "OBSERVED",
+  "VERIFIED",
+  "UNKNOWN"
+ ],
+ "triggers": {
+  "airlink_tables_seeded": {
+   "enabled": true,
+   "evidence": "airlink_daemons 4, airlink_nodes 5, airlink_identifiers 13, airlink_endpoints 8",
+   "state": "VERIFIED"
+  },
+  "ble_scan_observed": {
+   "enabled": true,
+   "evidence": "scan session 2026-12-17 01:58:44, 43 devices, 100 advertisements",
+   "state": "OBSERVED"
+  },
+  "cubicle_matrix_simulated": {
+   "enabled": true,
+   "evidence": "Cubicle Matrix HD Three.js 0.128.0 simulation telemetry",
+   "state": "SIMULATED"
+  },
+  "database_schema_present": {
+   "enabled": true,
+   "evidence": "phpMyAdmin listing supplied by Erik 2026-12-17: 49 tables, 154 rows",
+   "state": "VERIFIED"
+  },
+  "device_identity_verified": {
+   "enabled": false,
+   "evidence": "BLE advertisement labels do not establish ownership or purpose",
+   "state": "UNKNOWN"
+  },
+  "external_actions_enabled": {
+   "enabled": false,
+   "evidence": "held false by design: no RF/OTA, no calls, consent gates stay",
+   "state": "VERIFIED"
+  },
+  "left_shoulder_loop": {
+   "enabled": true,
+   "evidence": "in-tab loop-automated map-router, STOP revokes",
+   "state": "SIMULATED"
+  },
+  "oss_essentials": {
+   "enabled": true,
+   "evidence": "AIRLINK v2.9.0 oss/ essentials + fusion console",
+   "state": "SIMULATED"
+  },
+  "rf_emission": {
+   "enabled": false,
+   "evidence": "model inputs only, nothing transmitted",
+   "state": "VERIFIED"
+  },
+  "zero_adaptive_backbone": {
+   "enabled": true,
+   "state": "SIMULATED",
+   "evidence": "-/+ polarity circuitry, ZERO-ADAPTIVE-00 node in potential backbone"
+  },
+  "magenta_pass_qr_converted": {
+   "enabled": true,
+   "state": "VERIFIED",
+   "evidence": "QR decoded and re-encoded PNG/SVG/JSON privately; payload hashed, never published"
+  }
+ },
+ "version": "1.0.0"
+}
