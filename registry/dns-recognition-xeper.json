@@ -1,0 +1,86 @@
+{
+ "domain": "xeper.info",
+ "recognition_enabled": true,
+ "evidence": "Erik's Termux dig output 2026-12-17 (dnsutils 9.20.24)",
+ "records": [
+  {
+   "name": "xeper.info",
+   "ttl": 21600,
+   "type": "NS",
+   "value": "ns.phx3.nearlyfreespeech.net"
+  },
+  {
+   "name": "xeper.info",
+   "ttl": 21600,
+   "type": "NS",
+   "value": "ns.phx6.nearlyfreespeech.net"
+  },
+  {
+   "name": "xeper.info",
+   "ttl": 3600,
+   "type": "SOA",
+   "value": "ns.phx1.nearlyfreespeech.net hostmaster.nearlyfreespeech.net 1723456009"
+  },
+  {
+   "name": "xeper.info",
+   "ttl": 3600,
+   "type": "TXT",
+   "value": "v=spf1 +mx +a +ip4:166.84.6.4 include:mail.vc.panix.com include:sites.nearlyfreespeech.net -all"
+  },
+  {
+   "name": "xeper.info",
+   "ttl": 3600,
+   "type": "A",
+   "value": "208.94.116.32"
+  },
+  {
+   "name": "xeper.info",
+   "ttl": 3600,
+   "type": "AAAA",
+   "value": "2607:ff18:80::3ad8"
+  },
+  {
+   "name": "xeper.info",
+   "ttl": 3600,
+   "type": "MX",
+   "value": "0 mx-fwd-1.nearlyfreespeech.net"
+  }
+ ],
+ "alignment_attachments": [
+  {
+   "record": "NS",
+   "node": "+ZENITH-01",
+   "state": "OBSERVED",
+   "alignment": "authoritative nameservers recognized"
+  },
+  {
+   "record": "A/AAAA",
+   "node": "0:ZERO-ADAPTIVE-00",
+   "state": "OBSERVED",
+   "alignment": "apex dual-stack address recognized"
+  },
+  {
+   "record": "MX",
+   "node": "+SOLAR-02",
+   "state": "OBSERVED",
+   "alignment": "mail forwarding recognized, do not touch"
+  },
+  {
+   "record": "TXT/SPF",
+   "node": "-INVERTED-CRUX",
+   "state": "OBSERVED",
+   "alignment": "SPF -all hard fail: strict sender alignment"
+  },
+  {
+   "record": "ftp.xeper.info",
+   "node": "-SUBZERO-COMPARTMENT",
+   "state": "NOT_RESOLVED",
+   "alignment": "no A/AAAA/CNAME: FTP service NOT recognized; nc getaddrinfo failure is expected, not a fault"
+  }
+ ],
+ "ftp_recognized": false,
+ "dns_changed": false,
+ "probed_from_here": false,
+ "external_actions_enabled": false,
+ "registry_agent": "REG-AGENT-01"
+}
