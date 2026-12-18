@@ -1,0 +1,26 @@
+# Fly.io app name must be globally unique; change it if `fly launch` reports it taken.
+app = "d3m13n-signal-server-engine"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "8090"
+  CORS_ORIGINS = "https://supranode00.github.io"
+  # SQLite ledger path. Without a Fly volume mounted over logs/ this is
+  # ephemeral and resets when the machine is replaced; attach a volume
+  # (fly volumes create) or set DATABASE_URL via `fly secrets set`.
+  LEDGER_DB_PATH = "logs/capsulecraft_ledger.db"
+
+[http_service]
+  internal_port = 8090
+  force_https = true
+  auto_stop_machines = true
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[http_service.checks]]
+  path = "/api/health"
+  interval = "30s"
+  timeout = "5s"

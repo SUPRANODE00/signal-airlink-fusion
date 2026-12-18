@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+# Ledger runtime data: never commit event databases or JSONL mirrors.
+*.db
+*.db-wal
+*.db-shm
+logs/*
+!logs/.gitkeep

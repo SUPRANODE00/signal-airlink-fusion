@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Phone Call Emulator — D3M13N CAPSULECRAFT</title>
+<meta name="description" content="Simulated dual-daemon phone-call emulator: ZENITH-01 TEL-001 and SOLAR-02 TEL-002 Tele-Address WebSocket relay. No real calls or RF.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <p class="kicker">D3M13N 𖤐 CAPSULECRAFT · AIRLINK Tele-Address + Android-Antenna + Antipodal + Discovery Receiver v2.0</p>
+  <h1>Live Phone Call Emulator</h1>
+  <p class="sub">Two virtual daemons, independently addressable by Tele-Number, exchanging synthetic signal pulses through a controlled bridge.</p>
+  <p class="banner"><strong>SIMULATED ONLY.</strong> All pins and energy pulses are simulated. No actual phone calls, RF transmissions, or physical electrical conduction. Tele-Numbers are internal proposed addresses — not public telephone numbers or carrier-assigned URLs. <code>external_actions_enabled=false</code></p>
+  <p>Status: <span id="status" class="pill">starting…</span> <span id="mode" class="pill muted"></span></p>
+<p class="hint"><a href="architecture.html">3D architecture map — cubicle origin &amp; wired circuitry</a></p></header>
+
+<main>
+  <section class="grid" id="daemons" aria-label="Tele-Address registry"></section>
+
+  <section class="panel">
+    <h2>This tab is</h2>
+    <div class="row" role="group" aria-label="Choose daemon identity for this tab">
+      <button data-identity="TEL-001">ZENITH-01 · TEL-001</button>
+      <button data-identity="TEL-002">SOLAR-02 · TEL-002</button>
+    </div>
+    <p class="hint">Open this page in two tabs: set one tab to ZENITH-01 and the other to SOLAR-02, then send pulses either way.</p>
+    <h2>Dial by Tele-Address</h2>
+    <div class="row">
+      <input id="dial" value="TEL-002" aria-label="Destination Tele-Number or Tele-URL" autocomplete="off">
+      <input id="payload" value="synthetic-signal-pulse" aria-label="Pulse payload" autocomplete="off">
+      <button id="send" class="primary">Send pulse</button>
+      <button id="reverse">Reverse direction</button>
+    </div>
+    <p class="hint">Accepts <code>TEL-001</code>, <code>TEL-002</code>, <code>tele://zenith-01</code>, or <code>tele://solar-02</code>. Every pulse gets a timestamped delivery acknowledgment.</p>
+  </section>
+
+  <section class="panel" aria-label="Android-Antenna module">
+    <h2>Android-Antenna Module <span class="muted">AIRLINK v1.2 · SIMULATED telemetry</span></h2>
+    <p class="hint">Synthetic hardware/telemetry layer only — this does <strong>not</strong> access the phone's actual antenna, modem, or cellular signal, and transmits no radio signals. Real-device integration would need a separate Android companion app with supported APIs and your permission.</p>
+    <div class="grid" id="antennas"></div>
+    <div class="row"><button id="scan">Run virtual scan</button><span class="hint" id="antenna-source"></span></div>
+  </section>
+
+  <section class="panel" aria-label="Antipodal tunnel">
+    <h2>Antipodal Tunnel <span class="muted">origin ↔ antipode · SIMULATED loopback model</span></h2>
+    <p class="hint">ZENITH-01 at the origin point (φ, λ, h) mirrors state with SOLAR-02 at the exact antipode (−φ, λ ± 180°, h) over a full-duplex, length-prefixed frame channel. ECEF(antipode) = −ECEF(origin). Live sockets beyond loopback, mTLS, or WireGuard require explicit approval.</p>
+    <div class="grid" id="antipodal"></div>
+    <div class="row"><button id="heartbeat">Send heartbeat frame</button><span class="hint" id="antipodal-source"></span></div>
+  </section>
+
+  <section class="panel" aria-label="Independent daemon processes">
+    <h2>Independent Daemon Processes <span class="muted">AIRLINK v1.4</span></h2>
+    <p class="hint">Each daemon runs as its own process with its own virtual OS, circuit board, pin registry, signal queue, and timestamped ledger: ZENITH-01 on <code>127.0.0.1:3101</code>, SOLAR-02 on <code>127.0.0.1:3102</code>, bridged by the relay on <code>:3000</code>. Start all three with <code>npm run start:all</code>. On this static page the processes are not reachable, so status shows as offline/simulated; run locally to see them registered.</p>
+    <div class="grid" id="daemon-processes"></div>
+  </section>
+
+  <section class="panel" aria-label="Baphomet Radius and device telemetry">
+    <h2>Baphomet Radius <span class="muted">energy retention · EMF hovercraft shield · SIMULATED</span></h2>
+    <p class="hint">Symbolic model: each daemon retains and amplifies synthetic energy-current units derived from its simulated antenna telemetry, with a receptive hovercraft above it on the zenith axis projecting a radius-sweep EMF shield (elevation, radius, circumference and geofence in feet). No real energy is harvested or amplified, no EMF is generated or measured, and no physical hovercraft exists.</p>
+    <div class="grid" id="baphomet"></div>
+    <h2>Android Companion Telemetry <span class="muted">device-reported, when paired</span></h2>
+    <div id="device-telemetry"><p class="hint">UNAVAILABLE — pair the Android companion locally (AIRLINK_DEVICE_KEY) and send a snapshot; it appears here beside the virtual antenna modules.</p></div>
+  </section>
+
+  <section class="panel" aria-label="Spatial discoverability and orthogonal origin">
+    <h2>Spatial Discoverability <span class="muted">BLE-first · opt-in</span></h2>
+    <p class="hint">Each daemon/hovercraft pair has its own BLE discovery profile (service <code>7d2a0001-7b5a-4f2d-9a6c-41524c494e4b</code>). Actual transmission begins only when you grant Nearby Devices permission in the Android companion and press START for that daemon. Payload excludes GPS, phone numbers, IMEI and stable MACs; radius/elevation are advertised metadata, not guaranteed range.</p>
+    <div class="grid" id="discovery"></div>
+    <h2>Orthogonal Origin <span class="muted">four poles · X ⊥ Y</span></h2>
+    <p class="hint">ZENITH-01 (+) / SOLAR-02 (−) on axis X and LUNA-03 (+) / ECLIPSE-04 (−) on axis Y intersect at 90°. Battery/polarity and micro-frequency metrics are synthetic. ORIGIN-INTERSECTION-01 is gated DENY by default: a new origin there requires a separately identified, consent-authorized compartment.</p>
+    <div class="grid" id="orthogonal"></div>
+    <p class="hint" id="intersection"></p>
+  </section>
+
+  <section class="panel" aria-label="Intersection Intelligence Engine">
+    <h2>Intersection Intelligence Engine <span class="muted">consent-gated compartments</span></h2>
+    <p class="hint">ORIGIN-INTERSECTION-01 compartments require explicit consent, carry a purpose and data schema, are independently revocable, and keep data collection disabled by default. Translators: JSON/XML/CSV/plain-text/app-event adapters, ten language-routing profiles. Crypto-lingual provenance is a SHA-256 hash chain; signing and encryption are explicitly UNCONFIGURED.</p>
+    <div class="row">
+      <input id="cmp-name" placeholder="Compartment name" aria-label="Compartment name">
+      <input id="cmp-purpose" placeholder="Purpose" aria-label="Compartment purpose">
+      <label><input type="checkbox" id="cmp-consent"> I consent to create this compartment</label>
+      <button id="cmp-create" class="primary">Create compartment</button>
+    </div>
+    <p class="hint" id="cmp-status"></p>
+    <div id="compartments"></div>
+    <p class="hint" id="adapters"></p>
+  </section>
+
+  <section class="panel" aria-label="Adaptive multimodal pipeline">
+    <h2>Adaptive Multimodal Pipeline <span class="muted">agent · broker · client</span></h2>
+    <p class="hint">RAT = Radio Access Technology here (not Remote Access Tool; no remote device access). Modalities are simulated interfaces — subwoofer/acoustic, sonar, O-RAN (UNAVAILABLE without authorized operator hardware), infrared, analog/micro/digital — routed by the broker through eight increments with acknowledgment, provenance, and continuity resume.</p>
+    <div class="grid" id="modalities"></div>
+    <div class="row">
+      <select id="tx-from" aria-label="From daemon"><option>TEL-001</option><option>TEL-002</option><option>TEL-003</option><option>TEL-004</option></select>
+      <select id="tx-to" aria-label="To daemon"><option>TEL-002</option><option>TEL-001</option><option>TEL-004</option><option>TEL-003</option></select>
+      <select id="tx-modality" aria-label="Modality"><option value="">Broker selects</option><option>websocket-bridge</option><option>ble-discovery</option><option>subwoofer-acoustic</option><option>sonar</option><option>o-ran</option><option>infrared</option><option>analog-micro-digital</option></select>
+      <button id="tx-send" class="primary">Transmit (simulated)</button>
+    </div>
+    <p class="hint" id="tx-status"></p>
+  </section>
+
+  <section class="panel" aria-label="Spatial Discovery Receiver">
+    <h2>Spatial Discovery Receiver <span class="muted">BLE beacon scan</span></h2>
+    <p class="hint">Receiving half of spatial discoverability: decodes AIRLINK advertisements, identifies daemon + hovercraft, tracks advertised radius/elevation with RSSI and estimated distance. Real scanning runs in the Android companion after Nearby Devices permission + START SCAN; the scan below is labelled SIMULATED. No GPS, IMEI, phone number, or stable MAC stored.</p>
+    <div class="row"><button id="scan-sim" class="primary">Run simulated scan</button></div>
+    <div class="grid" id="receiver"></div>
+  </section>
+
+  <section class="panel" aria-label="Hardware spectrum">
+    <h2>Hardware Spectrum <span class="muted">paired BLE figures</span></h2>
+    <p class="hint">Erik's ring R01L 4179 (SELF-4179, zenith figure) and iTOUCH Air 4 watch (solar figure) as hardware figures in the spectrum, each through the conversion chain analog → micro → digital → protocol → daemon. Raw Bluetooth MAC addresses are never committed or published; identity is hashed, with local recognition only via environment variables on Erik's own machine.</p>
+    <div class="grid" id="hardware"></div>
+  </section>
+
+  <section class="panel" aria-label="Endpoint identifier map">
+    <h2>Endpoint-Identifier Map <span class="muted">human · hardware · wetware</span></h2>
+    <p class="hint">Every node-endpoint and daemon attached to its identifier classes across the human, hardware, and wetware telemetry spectrum. Raw identifier values — phone number, IMEI, EID, serial, IP, MAC — are never committed, published, or stored; classes and hashed identity only.</p>
+    <div class="grid" id="endpoint-map"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Signal ledger <span class="muted">(UTC, this tab)</span></h2>
+    <ol id="ledger" reversed></ol>
+  </section>
+
+  <section class="panel">
+    <h2>Architecture</h2>
+<pre>TELE-ADDRESS REGISTRY
+          |
+  SIGNAL ROUTING ENGINE
+          |
+    WEBSOCKET BRIDGE
+          |
+   +------+------+
+   |             |
+ZENITH-01     SOLAR-02
+TEL-001       TEL-002
+tele://       tele://
+zenith-01     solar-02
+   |             |
+VIRTUAL OS    VIRTUAL OS
+CIRCUIT A     CIRCUIT B
+TX / RX       TX / RX
+   +------+------+
+          |
+    SIGNAL LEDGER</pre>
+    <p class="hint">On GitHub Pages there is no server, so tabs talk over an in-browser simulated bridge (BroadcastChannel). Run <code>npm start</code> locally / in Termux for the real WebSocket relay on <code>http://localhost:3000</code>, with diagnostics at <code>/health</code>, <code>/api/tele-addresses</code>, <code>/tele/TEL-001</code> and <code>/tele/TEL-002</code>. Both daemons currently share one WebSocket server; independent daemon processes are the next milestone.</p>
+  </section>
+</main>
+<footer>Erik Ivan Rivera, DBA D3M13N 𖤐 CAPSULECRAFT · Repository: SUPRANODE00/live-phone-call-emulator</footer>
+<script src="app.js"></script>
+</body>
+</html>
